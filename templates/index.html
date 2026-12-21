@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoatGuess</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="home page-shell">
+        <section class="hero-card">
+            <p class="eyebrow">Multiplayer party quiz</p>
+            <h1>GoatGuess</h1>
+            <p class="tagline">Decode emoji clues, race your friends, and claim the top spot.</p>
+
+            <div class="action-row">
+                <button class="primary-btn" onclick="showCreateGame()">CREATE GAME</button>
+                <button class="secondary-btn" onclick="window.location.href='/join'">JOIN GAME</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

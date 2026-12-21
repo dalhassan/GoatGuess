@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Game - GoatGuess</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="create-page page-shell">
+        <section class="setup-card">
+            <p class="eyebrow">Host setup</p>
+            <h1>Create Game</h1>
+            <p class="tagline">Pick a category and question count. Questions generate only when you start.</p>
+
+            <div class="form-stack">
+                <label for="hostName">Host Name</label>
+                <input type="text" id="hostName" placeholder="John" autocomplete="off" required>
+            </div>
+
+            <div class="settings-group">
+                <h2>Category</h2>
+                <div class="choice-grid">
+                    <button class="choice-card" type="button" data-category="movies" onclick="selectCategory('movies')">
+                        <span>Movies</span>
+                        <small>Big-screen emoji clues</small>
+                    </button>
+                    <button class="choice-card" type="button" data-category="tv" onclick="selectCategory('tv')">
+                        <span>TV Shows</span>
+                        <small>Series, sitcoms, and classics</small>
+                    </button>
+                    <button class="choice-card" type="button" data-category="mixed" onclick="selectCategory('mixed')">
+                        <span>Movies & TV Shows</span>
+                        <small>A mixed party round</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h2>Questions</h2>
+                <div class="count-grid">
+                    <button class="choice-card count-card" type="button" data-questions="5" onclick="selectQuestions(5)">5</button>
+                    <button class="choice-card count-card" type="button" data-questions="10" onclick="selectQuestions(10)">10</button>
+                    <button class="choice-card count-card" type="button" data-questions="15" onclick="selectQuestions(15)">15</button>
+                </div>
+            </div>
+
+            <button class="primary-btn full-btn" type="button" onclick="createGame()">CREATE GAME</button>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

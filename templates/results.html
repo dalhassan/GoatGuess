@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - GoatGuess</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main
+        class="results-page page-shell"
+        data-game-id="{{ game_id }}"
+    >
+        <section class="results-panel">
+            <p class="eyebrow">GoatGuess</p>
+            <h1>GAME OVER</h1>
+
+            {% if winner %}
+                <div class="winner-card">
+                    <span>Winner</span>
+                    <strong>1. {{ winner.name }}</strong>
+                    <small>Score {{ winner.score }} | Progress {{ winner.progress }}</small>
+                </div>
+            {% endif %}
+
+            <ol class="leaderboard-list">
+                {% for player in leaderboard %}
+                    <li class="{% if player.rank == 1 %}top-rank{% endif %}">
+                        <span class="rank-label">
+                            {% if player.rank == 1 %}🥇 Rank 1{% elif player.rank == 2 %}🥈 Rank 2{% elif player.rank == 3 %}🥉 Rank 3{% endif %}
+                        </span>
+                        <span class="player-name">
+                            {{ player.name }}
+                            <strong class="you-badge" data-player-id="{{ player.player_id }}" hidden>YOU</strong>
+                        </span>
+                        <span class="player-stats">Score {{ player.score }} | Progress {{ player.progress }}</span>
+                    </li>
+                {% endfor %}
+            </ol>
+
+            <p class="results-prompt">Want another round?</p>
+
+            <button id="playAgainBtn" class="primary-btn full-btn results-home-btn" type="button">
+                PLAY AGAIN
+            </button>
+
+            <p id="rematchStatus" class="rematch-status" aria-live="polite" hidden></p>
+
+            <button class="secondary-btn full-btn results-home-btn" type="button" onclick="goBackHome()">
+                BACK HOME
+            </button>
+        </section>
+    </main>
+
+    <script id="goatguess-page-data" type="application/json">
+        {{ page_data | tojson }}
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

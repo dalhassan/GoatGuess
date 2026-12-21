@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Game - GoatGuess</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="join-page page-shell" id="joinPage" data-game-id="{{ game_id or '' }}">
+        <section class="setup-card">
+            <p class="eyebrow">Player entry</p>
+            {% if game_id %}
+                <h1>Join GoatGuess</h1>
+                <p class="tagline">Game Code: {{ game_id }}</p>
+            {% else %}
+                <h1>Join Game</h1>
+                <p class="tagline">No login. Enter your game code and display name.</p>
+            {% endif %}
+
+            <div class="form-stack">
+                {% if not game_id %}
+                    <label for="gameId">Game Code</label>
+                    <input type="text" id="gameId" placeholder="ABC123" autocomplete="off">
+                {% endif %}
+
+                <label for="playerName">Your Name</label>
+                <input type="text" id="playerName" placeholder="Your name" autocomplete="off">
+            </div>
+
+            <button type="button" onclick="joinGame()" class="primary-btn full-btn">JOIN GAME</button>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

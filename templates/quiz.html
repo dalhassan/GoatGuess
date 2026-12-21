@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - GoatGuess</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="quiz-page page-shell">
+        <section class="quiz-panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">GoatGuess</p>
+                    <h1>Quiz</h1>
+                </div>
+                <div class="quiz-meta">
+                    <p id="questionNumber" class="question-number"></p>
+                    <p>Score: <span id="scoreValue">0</span></p>
+                </div>
+            </div>
+
+            <div class="timer-track" role="timer" aria-label="Question time remaining">
+                <div id="quizProgress" class="progress-fill"></div>
+                <span id="timerValue" class="timer-value">{{ page_data.quiz.questionSeconds }}</span>
+            </div>
+
+            <div id="emojiClue" class="emoji-clue"></div>
+            <div id="answerFeedback" class="answer-feedback" aria-live="polite"></div>
+            <div id="answerOptions" class="answer-options"></div>
+        </section>
+    </main>
+
+    <script id="goatguess-page-data" type="application/json">
+        {{ page_data | tojson }}
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

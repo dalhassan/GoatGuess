@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Lobby - GoatGuess</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="lobby-page page-shell">
+        <section class="lobby-panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Game Lobby</p>
+                    <h1>GoatGuess</h1>
+                </div>
+                <span id="lobbyStatus" class="status-pill" data-game-id="{{ game_id }}">
+                    {{ game.status }}
+                </span>
+            </div>
+
+            <div class="lobby-join-grid">
+                <div class="game-code-card">
+                    <span>Game Code</span>
+                    <strong>{{ game_id }}</strong>
+                </div>
+
+                <section class="qr-join" aria-labelledby="qrJoinLabel">
+                    <span id="qrJoinLabel">Scan to Join</span>
+                    <div
+                        id="lobbyQrCode"
+                        class="lobby-qr-code"
+                        data-game-id="{{ game_id }}"
+                        aria-label="QR code for the game join link"
+                    ></div>
+                    <p id="qrJoinFallback" class="qr-join-fallback" hidden>
+                        QR unavailable. Use the share link below.
+                    </p>
+                </section>
+            </div>
+
+            <div class="share-box">
+                <div>
+                    <span>Share Link</span>
+                    <a id="shareLink" href="{{ share_link }}">{{ share_link }}</a>
+                </div>
+                <button class="secondary-btn compact-btn" type="button" onclick="copyShareLink()">Copy</button>
+            </div>
+
+            <div class="players-section">
+                <div class="section-heading">
+                    <h2>PLAYERS <span id="playerCount">{{ player_count }}</span> / {{ max_players }}</h2>
+                    <span id="roomFullBadge" class="room-full-badge" {% if player_count < max_players %}hidden{% endif %}>ROOM FULL</span>
+                </div>
+
+                <ul id="playersList" class="players-list" data-game-id="{{ game_id }}">
+                    {% if players %}
+                        {% for player in players %}
+                            <li>
+                                <span>{{ player.name }}</span>
+                                {% if player.id == game.host_player_id %}
+                                    <strong class="host-badge">HOST</strong>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                        <li>Waiting for players...</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div id="hostControls" class="host-controls">
+                <button
+                    id="startGameBtn"
+                    class="primary-btn full-btn"
+                    type="button"
+                    data-game-id="{{ game_id }}"
+                    data-host-player-id="{{ game.host_player_id }}"
+                    hidden
+                >
+                    START GAME
+                </button>
+                <p id="hostWaitingMessage" class="host-waiting-message" hidden>
+                    Waiting for host to start...
+                </p>
+                <p id="generatingMessage" class="host-waiting-message" hidden>
+                    Preparing questions...
+                </p>
+                <p id="questionsReadyMessage" class="host-waiting-message" hidden>
+                    Questions ready
+                </p>
+                <p id="generationErrorMessage" class="host-waiting-message error-message" hidden>
+                    Could not prepare questions.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script id="goatguess-page-data" type="application/json">
+        {{ page_data | tojson }}
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    ></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
